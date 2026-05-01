@@ -48,7 +48,14 @@ function crearTarea(texto, completada = false) {
     btnEditar.onclick = function (e) {
         e.stopPropagation();
 
-        let nuevoTexto = prompt("Editar tarea:", span.textContent);
+        btnEditar.onclick = function(e) {
+    e.stopPropagation();
+
+    tareaActual = span;
+
+    document.getElementById("inputEditar").value = span.textContent;
+    document.getElementById("modalEditar").classList.remove("oculto");
+};
 
         if (nuevoTexto !== null && nuevoTexto.trim() !== "") {
             span.textContent = nuevoTexto;
@@ -101,5 +108,21 @@ function cargarTareas() {
     });
 }
 
+
+function cerrarModal() {
+    document.getElementById("modalEditar").classList.add("oculto");
+}
+
+function guardarEdicion() {
+    let nuevoTexto = document.getElementById("inputEditar").value.trim();
+
+    if (nuevoTexto !== "") {
+        tareaActual.textContent = nuevoTexto;
+        guardarTareas();
+    }
+
+    cerrarModal();
+
+}
 // 🚀 INICIAR APP
 cargarTareas();
