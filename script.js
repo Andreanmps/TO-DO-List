@@ -1,8 +1,10 @@
+// 🚀 AGREGAR TAREA
 function agregar() {
     let input = document.getElementById("tarea");
     let texto = input.value.trim();
     let mensaje = document.getElementById("mensaje");
 
+    // ⚠️ VALIDACIÓN
     if (texto === "") {
         mensaje.classList.remove("oculto");
         mensaje.classList.add("visible");
@@ -25,6 +27,7 @@ function agregar() {
 function crearTarea(texto, completada = false) {
     let li = document.createElement("li");
 
+    // 📌 TEXTO
     let span = document.createElement("span");
     span.textContent = texto;
 
@@ -32,7 +35,8 @@ function crearTarea(texto, completada = false) {
         span.classList.add("completada");
     }
 
-    span.onclick = function() {
+    // ✔ COMPLETAR
+    span.onclick = function () {
         span.classList.toggle("completada");
         guardarTareas();
     };
@@ -41,7 +45,7 @@ function crearTarea(texto, completada = false) {
     let btnEditar = document.createElement("button");
     btnEditar.innerHTML = '<i class="fa-solid fa-pen"></i>';
 
-    btnEditar.onclick = function(e) {
+    btnEditar.onclick = function (e) {
         e.stopPropagation();
 
         let nuevoTexto = prompt("Editar tarea:", span.textContent);
@@ -56,7 +60,7 @@ function crearTarea(texto, completada = false) {
     let btnEliminar = document.createElement("button");
     btnEliminar.innerHTML = '<i class="fa-solid fa-trash"></i>';
 
-    btnEliminar.onclick = function(e) {
+    btnEliminar.onclick = function (e) {
         e.stopPropagation();
         li.remove();
         guardarTareas();
@@ -67,13 +71,14 @@ function crearTarea(texto, completada = false) {
     contenedorBotones.appendChild(btnEditar);
     contenedorBotones.appendChild(btnEliminar);
 
+    // 🧩 ARMAR TAREA
     li.appendChild(span);
     li.appendChild(contenedorBotones);
 
     document.getElementById("lista").appendChild(li);
 }
 
-// 💾 GUARDAR
+// 💾 GUARDAR EN LOCALSTORAGE
 function guardarTareas() {
     let tareas = [];
 
@@ -87,7 +92,7 @@ function guardarTareas() {
     localStorage.setItem("tareas", JSON.stringify(tareas));
 }
 
-// 🔄 CARGAR
+// 🔄 CARGAR TAREAS
 function cargarTareas() {
     let tareas = JSON.parse(localStorage.getItem("tareas")) || [];
 
@@ -96,5 +101,5 @@ function cargarTareas() {
     });
 }
 
-// 🚀 INICIAR
+// 🚀 INICIAR APP
 cargarTareas();

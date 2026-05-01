@@ -5,10 +5,27 @@ body {
     display: flex;
     justify-content: center;
     margin-top: 60px;
+    font-size: 16px;
+}
+
+
+/* estado inicial */
+.tarea {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+/* animación */
+.tarea.mostrar {
+    opacity: 1;
+    transform: translateY(0);
+    transition: all 0.3s ease;
 }
 
 .container {
-    width: 340px;
+    width: 90%;
+    max-width: 340px;
+
     background: #1a1a1a;
     padding: 25px;
     border-radius: 16px;
@@ -61,7 +78,7 @@ li {
     justify-content: space-between;
     align-items: center;
 
-    box-sizing: border-box; /* 🔥 importante */
+    box-sizing: border-box; 
 }
 
 li:hover {
@@ -107,4 +124,44 @@ li button i {
 
 .visible {
     opacity: 1;
+}
+
+
+
+/* FUNCIONAL EN CELULARES */
+@media (max-width: 480px) {
+
+    .container {
+        width: 90%;
+        max-width: 340px;
+        padding: 20px;
+        border-radius: 12px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    #tiempo {
+        font-size: 40px;
+    }
+
+    input {
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    button {
+        padding: 8px;
+        font-size: 14px;
+    }
+
+    li {
+        padding: 8px;
+        font-size: 14px;
+    }
+
+    li button i {
+        font-size: 12px;
+    }
 }
