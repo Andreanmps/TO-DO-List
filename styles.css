@@ -1,0 +1,110 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #0f0f0f;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    margin-top: 60px;
+}
+
+.container {
+    width: 340px;
+    background: #1a1a1a;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.input-area {
+    display: flex;
+    gap: 8px;
+}
+
+input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    background: #2a2a2a;
+    color: white;
+}
+
+button {
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #333;
+    color: white;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #444;
+    transform: translateY(-1px);
+}
+
+li {
+    width: 100%;
+    margin-top: 12px;
+    padding: 10px;
+    background: #222;
+    border-radius: 10px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    box-sizing: border-box; /* 🔥 importante */
+}
+
+li:hover {
+    background: #2c2c2c;
+}
+
+li div {
+    display: flex;
+    gap: 6px;
+}
+
+li button {
+    background: transparent;
+    color: #aaa;
+    padding: 6px;
+}
+
+li button:hover {
+    color: white;
+}
+
+li button i {
+    font-size: 14px;
+}
+
+.completada {
+    text-decoration: line-through;
+    opacity: 0.5;
+}
+
+#mensaje {
+    color: #ff4d4d;
+    margin-top: 10px;
+    font-size: 13px;
+    opacity: 0;
+    transition: 0.3s;
+}
+
+#lista {
+    width: 100%;
+    padding: 0;
+}
+
+.visible {
+    opacity: 1;
+}
